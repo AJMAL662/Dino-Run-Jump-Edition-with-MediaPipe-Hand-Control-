@@ -1,0 +1,281 @@
+:root {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --ink: #2b2b2b;
+  --muted: #6e6e6e;
+  --border: #dcdcdc;
+  --accent: #2e7d32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  padding: 16px;
+}
+
+.app {
+  width: min(860px, 100%);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.badge {
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef5ee;
+  color: var(--accent);
+  border: 1px solid #c8e0c9;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ececec;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: #256628;
+}
+
+.btn-primary[aria-pressed="true"] {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.btn-primary[aria-pressed="true"]:hover {
+  background: #991b1b;
+}
+
+.scores {
+  display: flex;
+  gap: 14px;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.score-label {
+  color: var(--muted);
+}
+
+.score-label strong {
+  color: var(--ink);
+}
+
+.stage-wrap {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 300;
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+}
+
+.instructions {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.instructions p {
+  margin: 4px 0;
+}
+
+.subnote {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.gesture-panel {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafafa;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gesture-controls {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gesture-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.status-pill {
+  font-size: 0.76rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ececec;
+  color: var(--muted);
+}
+
+.status-pill.is-ready {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.status-pill.is-jump {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.status-pill.is-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.gesture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.select-input {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.gesture-tip {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.webcam-box {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #18181b;
+  flex-shrink: 0;
+}
+
+.webcam-box video,
+.webcam-box canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.webcam-box video {
+  transform: scaleX(-1);
+}
+
+.webcam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  pointer-events: none;
+}
+
+.webcam-box:not(.is-off) .webcam-placeholder {
+  display: none;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  border: 1px solid #bdbdbd;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fafafa;
+}

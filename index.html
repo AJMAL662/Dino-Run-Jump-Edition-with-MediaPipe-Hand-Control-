@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Run — Jump Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div class="brand">
+        <span class="title">DINO RUN</span>
+        <span id="input-badge" class="badge" title="Active jump input source">Input: Keyboard / Tap</span>
+      </div>
+      <div class="controls-bar">
+        <button id="sound-toggle" class="btn" type="button" aria-pressed="true">Sound: ON</button>
+        <div class="scores" aria-live="polite">
+          <span class="score-label">HI <strong id="high-score">00000</strong></span>
+          <span class="score-label"><strong id="current-score">00000</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="game-canvas" width="800" height="300" aria-label="Dino Run 2D Game"></canvas>
+    </section>
+
+    <section class="gesture-panel" aria-label="MediaPipe Hand Gesture Controls">
+      <div class="gesture-controls">
+        <div class="gesture-header">
+          <strong>Hand Gesture Control (MediaPipe)</strong>
+          <span id="gesture-status" class="status-pill">Camera off — keyboard/tap active.</span>
+        </div>
+        <div class="gesture-actions">
+          <button id="camera-toggle" class="btn btn-primary" type="button" aria-pressed="false">
+            Enable Hand Control
+          </button>
+          <label class="select-label">
+            Gesture:
+            <select id="gesture-mode" class="select-input">
+              <option value="pinch">Pinch (Thumb + Index)</option>
+              <option value="open_palm">Open Palm (From Fist)</option>
+              <option value="index_up">Index Finger Up</option>
+            </select>
+          </label>
+        </div>
+        <p class="gesture-tip">
+          Tip: Keep one hand visible in the preview. Perform the selected gesture once per jump.
+        </p>
+      </div>
+
+      <div id="webcam-box" class="webcam-box is-off">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <canvas id="hand-overlay" width="240" height="180"></canvas>
+        <span class="webcam-placeholder">Camera Off</span>
+      </div>
+    </section>
+
+    <footer class="instructions">
+      <p>
+        Keyboard &amp; Mouse still work anytime: <kbd>Space</kbd>, <kbd>↑</kbd>, <kbd>W</kbd>, or <strong>Click / Tap</strong>.
+      </p>
+    </footer>
+  </main>
+
+  <script src="sound.js" defer></script>
+  <script src="input.js" defer></script>
+  <script src="hand-control.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
