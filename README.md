@@ -7,7 +7,7 @@ A minimal 2D endless runner inspired by Google Chrome's Dino game, using **only 
 Serve the folder over HTTP (required for webcam permissions & ES module loading):
 
 ```bash
-cd dino_run
+cd Dino-Run-Jump-Edition-with-MediaPipe-Hand-Control-
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
